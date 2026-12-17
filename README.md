@@ -8,9 +8,9 @@ Youth is prime time. There is a battle for your choices, and every choice lays y
 Open `index.html` in any browser, or serve the folder with any static host. Offline-first after first load, no account, progress saved on the device.
 
 ## Status
-Prototype: chapters 1 to 3 (While You Are Young, The Prime Time, The Raging Battle), eight decision scenes, Foundation / Strength / Vision meters, timed temptation scenes, three endings, shareable result.
+Playable: chapters 1 to 6 (While You Are Young, The Prime Time, The Raging Battle, Peculiar Challenges, Lamenting the Wasted Youth, The Battle Begins), seventeen decision scenes, Foundation / Strength / Vision meters, timed temptation scenes, three endings, shareable result.
 
-Coming: chapters 4 to 10 (Peculiar Challenges, Lamenting the Wasted Youth, The Battle Begins, The Enemy's Targets, The Choice Is Yours, Young Men of Wrong Choices, Response Determines the Future).
+Coming: chapters 7 to 10 (The Enemy's Targets, The Choice Is Yours, Young Men of Wrong Choices, Response Determines the Future).
 
 ## The book
 See [BOOK.md](BOOK.md) for the free book copy and source. Peace House gives the soft copy free for evangelism and follow-up of young people. Please get the book, read it, and share it.

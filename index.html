@@ -6,7 +6,7 @@
 <title>Battle for the Young: The Choice Is Yours</title>
 <meta name="description" content="A story game from Gbile Akanni's Battle for the Young. Live one young life. Every choice lays your foundation.">
 <meta property="og:title" content="Battle for the Young: The Choice Is Yours">
-<meta property="og:description" content="Youth is prime time. There is a battle for your choices. Play chapters 1 to 3 free.">
+<meta property="og:description" content="Youth is prime time. There is a battle for your choices. Play chapters 1 to 6 free.">
 <meta name="theme-color" content="#06231c">
 <style>
 :root{--teal:#06231c;--teal2:#0a352a;--gold:#d9a441;--cream:#fff9ec;--ink:#10201b;--mut:#cfe0d8;--bad:#e0654f;--good:#57c98a}
@@ -98,7 +98,7 @@ a{color:var(--gold)}
     <div class="verse" id="endVerse"></div>
     <button class="btn" onclick="shareResult()">Share my result</button>
     <button class="btn ghost" onclick="show('paths')">Play again, choose differently</button>
-    <p class="small">Chapters 4 to 10 are coming: Peculiar Challenges, Lamenting the Wasted Youth, The Battle Begins, The Enemy's Targets, The Choice Is Yours, Young Men of Wrong Choices, Response Determines the Future.</p>
+    <p class="small">Chapters 7 to 10 are coming: The Enemy's Targets, The Choice Is Yours, Young Men of Wrong Choices, Response Determines the Future.</p>
     <p class="small">Read the book free from Peace House: <a href="https://www.livingseed.org" target="_blank" rel="noopener">livingseed.org</a>. Need someone to talk to? Tell a trusted youth leader or counsellor today, do not carry it alone.</p>
   </section>
   <footer>Battle for the Young game · Harmony Digital Consults · Message by Gbile Akanni, Peace House, Gboko</footer>
@@ -165,8 +165,79 @@ const SCENES=[
   light:"Pitch your tent with God now, and your destiny will be helped.",
   dark:"Postpone the decision. Youth is for experimenting.",
   choices:[
-   {t:"Today, I choose God with my youth, not just my old age.",fx:{f:14,s:10,v:12},out:"This is the choice the whole book is fighting for. Chapters 4 to 10 will test whether it holds."},
-   {t:"Not yet. Let me experiment first, then come back.",fx:{f:-12,s:-8,v:-12},out:"Experiments with life rarely return people undamaged. But the door is not closed. Keep playing."}]}
+   {t:"Today, I choose God with my youth, not just my old age.",fx:{f:14,s:10,v:12},out:"This is the choice the whole book is fighting for. Chapters 4 to 6 will test whether it holds."},
+   {t:"Not yet. Let me experiment first, then come back.",fx:{f:-12,s:-8,v:-12},out:"Experiments with life rarely return people undamaged. But the door is not closed. Keep playing."}]},
+ {chap:"Chapter 4 · Peculiar Challenges",age:{teen:"Age 18",adult:"Age 29"},type:"verse",
+  text:"God speaks to every age differently. Little children know the Father. Fathers know Him from the beginning. But to the young, God says something peculiar: you are strong, the word of God abides in you, and you have overcome the wicked one. Your strength is exactly why the battle targets you.",
+  verse:"I write unto you, young men, because ye are strong, and the word of God abideth in you, and ye have overcome the wicked one. 1 John 2:14",
+  choices:[
+   {t:"Feed on the word daily, so strength has direction.",fx:{f:10,s:12,v:6},out:"Strength without the word is a loaded gun in a child's hand. Strength with the word overcomes."},
+   {t:"I am strong enough on my own. Bible study is for pastors.",fx:{f:-8,s:-6,v:-4},out:"Raw strength is the peculiar danger of youth. It feels like protection. It is actually exposure."}]},
+ {chap:"Chapter 4 · Peculiar Challenges",age:{teen:"Age 18",adult:"Age 30"},type:"timed",seconds:12,
+  text:{teen:"Your body is changing and the feelings are strong. A classmate you like is sending signals, and your friends say a real guy or a real babe does not refuse. Nobody would know.",
+        adult:"You are grown, earning, and lonely sometimes. Someone at work is available and willing, no strings. Your friends say at your age, nobody waits."},
+  light:"Flee youthful lusts. Your body is for destiny, not experiment.",
+  dark:"This is your peculiar season. Use it, everybody does.",
+  choices:[
+   {t:"Flee, and set a boundary before the next moment comes.",fx:{f:14,s:12,v:6},out:"Joseph ran and kept his destiny. Some battles are won by running early."},
+   {t:"Give in. It is natural, and you will settle down later.",fx:{f:-16,s:-10,v:-8},out:"Natural is not the same as harmless. Scars formed young can trouble a marriage later."}],
+  timeout:{t:"You stayed in the moment too long, and the moment won.",fx:{f:-10,s:-8,v:-6},out:"Peculiar challenges do not wait for you to gather strength. Decide your boundary in advance."}},
+ {chap:"Chapter 4 · Peculiar Challenges",age:{teen:"Age 19",adult:"Age 30"},type:"story",
+  text:{teen:"You want to be seen. Followers, likes, the right clothes, the right crowd. A post that mocks your faith would blow up, and you know it.",
+        adult:"You want to arrive. The car, the title, the soft life your mates are posting. A compromise at work would fast-track it, and you know it."},
+  light:"The pride of life is passing away. Build what lasts.",
+  dark:"Image is everything now. Catch up, or be left behind.",
+  choices:[
+   {t:"Choose substance over show. Let God announce you in His time.",fx:{f:10,s:6,v:12},out:"Vision clears when applause loses its power. You start building for decades, not weekends."},
+   {t:"Chase the image. Perception is reality, after all.",fx:{f:-10,s:-4,v:-12},out:"You gain attention and lose direction. The peculiar challenge of youth is winning the crowd and losing yourself."}]},
+ {chap:"Chapter 5 · Lamenting the Wasted Youth",age:{teen:"Age 19",adult:"Age 31"},type:"verse",
+  text:"Old men dream dreams, because their future is mostly behind them. Young people see visions, because their future is ahead. The tragedy of wasted youth is a young person with no vision, only appetite, who wakes at fifty with only dreams of what could have been.",
+  verse:"Your old men shall dream dreams, your young men shall see visions. Joel 2:28",
+  choices:[
+   {t:"Write the vision down. What will my life look like at 40 if I obey God now?",fx:{f:8,s:4,v:14},out:"A written vision turns today's small choices into building blocks. You stop living by mood."},
+   {t:"Vision is pressure. Let life happen, whatever will be will be.",fx:{f:-8,s:-4,v:-14},out:"Whatever will be is usually whatever the enemy planned. Drift is not humility."}]},
+ {chap:"Chapter 5 · Lamenting the Wasted Youth",age:{teen:"Age 19",adult:"Age 31"},type:"story",
+  text:"You meet a man in his fifties who once burned for God. He tells you, with tears, how he wasted his twenties on pleasure and pride, and how the consequences still visit his home. He begs you: do not repeat my story.",
+  light:"Learn from another man's lament, and you will not need your own.",
+  dark:"His time was different. Your generation is smarter than his.",
+  choices:[
+   {t:"Take his warning as a gift. Ask him what he wishes he had done at your age.",fx:{f:10,s:6,v:12},out:"Wisdom is cheap when you learn it from another man's scars. Expensive when you earn your own."},
+   {t:"Thank him politely and forget it. That will never be you.",fx:{f:-8,s:-4,v:-10},out:"Every lamenting elder once said that will never be me. Confidence is not a foundation."}]},
+ {chap:"Chapter 5 · Lamenting the Wasted Youth",age:{teen:"Age 20",adult:"Age 32"},type:"timed",seconds:12,
+  text:{teen:"A whole term is slipping. Games, videos, chatting till 2am, and your books are untouched. Exams are in three weeks. Your mates say relax, there is still time.",
+        adult:"A whole year is slipping. Weekends gone, savings gone, prayer life cold. Your mates say relax, you are still young, there is still time."},
+  light:"Redeem the time. Prime time does not refund wasted years.",
+  dark:"Rest small. Seriousness is for when you are older.",
+  choices:[
+   {t:"Cut the waste today. One disciplined week, starting now.",fx:{f:12,s:10,v:8},out:"Time redeemed young compounds like interest. Small discipline now, large harvest later."},
+   {t:"One more week of enjoyment. You will get serious next month.",fx:{f:-12,s:-8,v:-8},out:"Next month has a way of becoming next year. Wasted youth is usually wasted one week at a time."}],
+  timeout:{t:"You scrolled past the decision, and another day went with it.",fx:{f:-8,s:-6,v:-8},out:"The lament of wasted youth begins with ordinary days nobody decided about."}},
+ {chap:"Chapter 6 · The Battle Begins",age:{teen:"Age 16",adult:"Age 28"},type:"story",
+  text:{teen:"You are starting to question everything. Why do we pray like this? Why these rules? Your parents' faith feels borrowed, and you are not sure it is yours.",
+        adult:"You are starting to question everything. The faith you grew up with feels borrowed. Colleagues with sharp arguments make church look small."},
+  light:"Question honestly, and seek God for yourself. Borrowed faith must become owned faith.",
+  dark:"Drop it all. Thinking people outgrow this.",
+  choices:[
+   {t:"Take the questions to God and to a trusted mentor. Own your faith.",fx:{f:12,s:8,v:10},out:"The battle begins with questioning, but questioning can end in conviction. Now it is your faith, not only your parents'."},
+   {t:"Quietly abandon it. No announcement, just drift away.",fx:{f:-12,s:-8,v:-10},out:"Drift is the enemy's favourite victory. No battle, no noise, just a young life slowly unmoored."}]},
+ {chap:"Chapter 6 · The Battle Begins",age:{teen:"Age 17",adult:"Age 29"},type:"story",
+  text:{teen:"You used to sing in the choir and love it. Lately rehearsals feel like stress, and your new friends laugh at church boys and church girls. Missing one Sunday became missing four.",
+        adult:"You used to serve in church and love it. Lately work and new circles make it feel like stress. Missing one Sunday became missing four."},
+  light:"Do not forsake the gathering. Roots grow in fellowship.",
+  dark:"You can worship alone. Those people are hypocrites anyway.",
+  choices:[
+   {t:"Return, and tell your leader honestly that you are struggling.",fx:{f:12,s:10,v:6},out:"Honesty breaks the drift. Many young people are saved simply by telling someone early."},
+   {t:"Stay away. You will come back when you feel like it.",fx:{f:-12,s:-10,v:-6},out:"Feelings rarely lead anyone back. The battle is often lost in small absences."}]},
+ {chap:"Chapter 6 · The Battle Begins",age:{teen:"Age 17",adult:"Age 30"},type:"timed",seconds:12,
+  text:{teen:"The tailor has sewn it tighter and shorter than you asked, and your friends say it is giving. You know how it will be read in church and on the street. The party is tonight.",
+        adult:"The outfit, the post, the lifestyle signal. It will turn heads and open doors, and you know exactly what it communicates. The event is tonight."},
+  light:"Let your appearance preach the same message as your mouth.",
+  dark:"It is just fashion. God looks at the heart, not the cloth.",
+  choices:[
+   {t:"Adjust it. Dress like someone carrying a destiny.",fx:{f:10,s:10,v:6},out:"Small obedience in appearance trains the heart for big obedience in secret."},
+   {t:"Wear it. Attention is attention, and youth is for shining.",fx:{f:-10,s:-6,v:-6},out:"The battle begins in small compromises of identity. What you advertise, you eventually become."}],
+  timeout:{t:"You wore it because deciding felt too hard, and the night decided your message.",fx:{f:-8,s:-6,v:-6},out:"Indecision dresses you in other people's intentions."}}
+
 ];
 function show(id){document.querySelectorAll('.screen,.hero').forEach(e=>{e.style.display='none';e.classList.remove('on')});
  const el=$(id); el.style.display='flex'; el.classList.add('on'); window.scrollTo(0,0);
@@ -202,9 +273,9 @@ function next(){S.i++; save(); render();}
 function ending(){localStorage.removeItem('bfty-save'); show('end');
  $('foundation').innerHTML=S.blocks.map(b=>'<div class="block '+b+'"></div>').join('');
  let title,text;
- if(S.f>=75){title="A foundation is rising";text="You heard early, decided early, and refused the small compromises. That is how prime time is won. Chapters 4 to 10 will bring peculiar challenges, the enemy's targets, and the testimonies of those who chose wrongly. Keep your yes permanent.";}
+ if(S.f>=75){title="A foundation is rising";text="You heard early, decided early, and refused the small compromises. That is how prime time is won. Chapters 7 to 10 will bring the enemy's targets and the testimonies of those who chose wrongly. Keep your yes permanent.";}
  else if(S.f>=45){title="Cracked, but not finished";text="Some blocks are solid, some are cracked. The book is honest: damage done young can leave scars, but continuing in mistakes is the real problem. You still have years to build the right future. The next chapters show how.";}
- else{title="Hear it while you are young";text="Your choices drifted, froze, or experimented, and the foundation shows it. Do not sit and weep over spilt milk. The years ahead are more than the years behind. Decide now, and let chapters 4 to 10 walk you back.";}
+ else{title="Hear it while you are young";text="Your choices drifted, froze, or experimented, and the foundation shows it. Do not sit and weep over spilt milk. The years ahead are more than the years behind. Decide now, and let chapters 7 to 10 walk you back.";}
  $('endTitle').textContent=title; $('endText').textContent=text+
  " Foundation "+S.f+"/100 · Strength "+S.s+"/100 · Vision "+S.v+"/100.";
  $('endVerse').textContent="I write unto you, young men, because ye have overcome the wicked one. 1 John 2:13";
