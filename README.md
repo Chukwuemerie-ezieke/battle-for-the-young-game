@@ -2,15 +2,44 @@
 
 An open-source story game based on *Battle For The Young* by Gbile Akanni (Peace House, Gboko).
 
-Youth is prime time. There is a battle for your choices, and every choice lays your foundation. Live one young life, teen path (13 to 19) or young adult path (18 to 30), and see what you build.
+Youth is prime time. There is a battle for your choices, and every choice lays your foundation. Create a character, live one young life on the teen path (13 to 19) or the young adult path (18 to 30), and see what you build.
 
 ## Play
-Open `index.html` in any browser, or serve the folder with any static host. Offline-first after first load, no account, progress saved on the device.
+Open `index.html` in any browser, or serve the folder with any static host. It installs to the home screen, works offline after the first load, and needs no account.
+
+## What is in the game
+- **Your character.** Name, skin tone and hair. Outfits change as the years pass: school uniform, NYSC khaki, office wear.
+- **A recurring cast.** Aunty Bisi the youth leader, Kachi the friend who pulls the wrong way, Dara the friend who checks on you, Jide with the fast money, and Mummy.
+- **Illustrated scenes.** Youth meeting, the 1985 wedding hall, bedroom at night, classroom, office, street, church, and a live group-chat scene.
+- **Real choices.** Three options in every scene, shown in random order, with two unlabeled thoughts pulling each way. The middle option is the plausible compromise.
+- **Consequences that return.** Shortcuts, open doors and fast money come back in later chapters. So does the friend you asked to hold you accountable.
+- **Meters that matter.** Strength sets how long you have in pressure scenes. Vision lets you look ahead to yourself at 50, once per chapter. Foundation decides the ending.
+- **Restoration.** Cracked blocks can be mended by bringing things into the light. The seam still shows.
+- **Memory verses.** A short tile game after each key verse, for extra Strength.
+- **Sound and narration.** Music and effects are synthesised on the phone, and the story can be read aloud with the phone's own voice. Both can be turned off.
+- **Calm mode.** Turns off countdowns.
+- **For youth leaders.** Group play with longer clocks and a discussion question after every choice, plus a question list for each chapter.
 
 ## Status
-Playable: chapters 1 to 6 (While You Are Young, The Prime Time, The Raging Battle, Peculiar Challenges, Lamenting the Wasted Youth, The Battle Begins), seventeen decision scenes, Foundation / Strength / Vision meters, timed temptation scenes, three endings, shareable result.
+Playable: chapters 1 to 6 (While You Are Young, The Prime Time, The Raging Battle, Peculiar Challenges, Lamenting the Wasted Youth, The Battle Begins). Up to twenty-two scenes depending on your choices, three endings, shareable result.
 
 Coming: chapters 7 to 10 (The Enemy's Targets, The Choice Is Yours, Young Men of Wrong Choices, Response Determines the Future).
+
+## Project layout
+| Path | What it holds |
+| --- | --- |
+| `index.html` | Screens and markup |
+| `css/style.css` | All styling |
+| `js/story.js` | Chapters, scenes, choices, discussion questions, endings. Edit this to change the story |
+| `js/art.js` | Characters and locations, drawn as SVG |
+| `js/audio.js` | Sound effects, background pad, narration |
+| `js/game.js` | The engine: flow, meters, timers, saving |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Offline cache and install |
+
+When you change any file, bump the cache name at the top of `sw.js` so phones pick up the new version.
+
+## Privacy
+The game has no accounts, no adverts, no analytics and no server. The player's nickname, character, settings and progress are kept in the browser's local storage on their own device and are never transmitted. "Erase my saved game and character" in Settings deletes all of it. Group play records nothing about the group. Because no personal data is collected or processed by anyone, the game is suitable for under-18s without a sign-up or consent flow, in line with the Nigeria Data Protection Act.
 
 ## The book
 See [BOOK.md](BOOK.md) for the free book copy and source. Peace House gives the soft copy free for evangelism and follow-up of young people. Please get the book, read it, and share it.
@@ -18,4 +47,4 @@ See [BOOK.md](BOOK.md) for the free book copy and source. Peace House gives the 
 ## Licence
 Code: MIT, see [LICENSE](LICENSE).
 Game story text and artwork: CC BY 4.0, credit Harmony Digital Consults.
-The book *Battle For The Young* is copyright Gbile Akanni / Peace House and is not covered by the licences above. Game text is original paraphrase with short attributed quotations and Scripture.
+The book *Battle For The Young* is copyright Gbile Akanni / Peace House and is not covered by the licences above. Game text is original paraphrase with short attributed quotations. Scripture quotations are from the King James Version.

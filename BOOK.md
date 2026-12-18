@@ -9,7 +9,7 @@ Pages: 65, chapters: 10
 ## Get the free copy
 Peace House gives the soft copy free on their website for evangelism and follow-up of young people:
 - Official site: https://www.livingseed.org
-- Public PDF copy: https://lifeinjesus.co.in/wp-content/uploads/2021/09/Battle-For-The-Young-Gbile-Akanni-Christiandiet.com_.ng_.pdf
+- Free download from the publisher's own store: https://store.livingseed.org/download.php?p=MSslMkErJTJBKyUyQSs5Nzg5Nzg1MTgwMTY5
 
 Contact: admin@livingseed.org, studentscongress1@livingseed.org
 
