@@ -55,12 +55,53 @@ h2{font-size:32px;line-height:1.15;margin:10px 0}
 .pathcard b{font-size:20px;display:block;margin-bottom:6px}.pathcard span{color:var(--mut);line-height:1.5}
 footer{padding:18px 22px;color:var(--mut);font-size:12px;line-height:1.6;text-align:center}
 a{color:var(--gold)}
+
+/* animation layer */
+@keyframes kenburns{from{background-size:115%}to{background-size:132%}}
+.hero{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.12s}.hero>*:nth-child(3){animation-delay:.24s}.hero>*:nth-child(4){animation-delay:.36s}.hero>*:nth-child(5){animation-delay:.48s}.hero>*:nth-child(6){animation-delay:.6s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(217,164,65,0)}50%{box-shadow:0 0 26px rgba(217,164,65,.55)}}
+.btn{animation:glow 2.6s ease-in-out infinite;transition:transform .15s}
+.btn:hover,.choice:hover,.pathcard:hover{transform:translateY(-2px)}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particles i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,rgba(217,164,65,0) 70%);opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-105dvh) translateX(34px);opacity:0}}
+.screen.on>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.scene{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(217,164,65,.35);border-radius:20px;padding:20px;min-height:118px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--gold);vertical-align:-.15em;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes slideL{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+.voice.light{animation:slideL .6s .15s cubic-bezier(.2,.8,.2,1) both}
+.voice.dark{animation:slideR .6s .45s cubic-bezier(.2,.8,.2,1) both}
+.verse{animation:rise .7s .3s both}
+.choice{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .15s,box-shadow .15s}
+.choice:hover{box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.timer i{background:linear-gradient(90deg,#e0654f,#d9a441);transition:width .1s linear}
+@keyframes urgent{0%,100%{transform:none}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.timer.urgent{animation:urgent .28s linear infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px) scale(.7)}60%{opacity:1;transform:translateY(4px) scale(1.04)}100%{opacity:1;transform:none}}
+.block{animation:drop .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.delta{display:inline-block;animation:pop .5s both}
+.result{animation:rise .6s both}
+.bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.chapbanner{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(217,164,65,.28),rgba(6,35,28,.96) 62%);z-index:50;text-align:center;padding:24px;animation:bannerIn .5s both}
+.chapbanner.out{animation:bannerOut .45s both}
+.chapbanner .num{letter-spacing:.3em;color:var(--gold);font-weight:800;font-size:13px;text-transform:uppercase}
+.chapbanner .name{font-size:40px;font-weight:900;line-height:1.1;margin-top:10px;animation:rise .7s .1s both}
+@keyframes bannerIn{from{opacity:0}to{opacity:1}}
+@keyframes bannerOut{to{opacity:0;visibility:hidden}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section id="home" class="hero">
-    <div class="kicker">A story game · Chapters 1 to 3</div>
+  <section id="home" class="hero"><div class="particles" id="particles"></div>
+    <div class="kicker">A story game · Chapters 1 to 6</div>
     <h1>Battle for<br>the Young</h1>
     <p class="sub">Youth is prime time. There is a battle for your choices, and every choice lays your foundation. Live one young life and see what you build.</p>
     <button class="btn" onclick="show('paths')">Start your story</button>
@@ -91,7 +132,7 @@ a{color:var(--gold)}
   </section>
 
   <section id="end" class="screen">
-    <div class="kicker">Chapters 1 to 3 complete</div>
+    <div class="kicker">Chapters 1 to 6 complete</div>
     <h2 id="endTitle"></h2>
     <div class="foundation" id="foundation"></div>
     <p class="result" id="endText"></p>
@@ -239,6 +280,33 @@ const SCENES=[
   timeout:{t:"You wore it because deciding felt too hard, and the night decided your message.",fx:{f:-8,s:-6,v:-6},out:"Indecision dresses you in other people's intentions."}}
 
 ];
+
+let typeInt=null,lastChap='';
+function typewrite(text){clearInterval(typeInt);const el=$('sceneText');if(!el)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=text;return;}
+ let i=0;el.innerHTML='<span class="cursor"></span>';
+ const step=()=>{i=Math.min(text.length,i+2);el.textContent=text.slice(0,i);
+  if(i<text.length){const c=document.createElement('span');c.className='cursor';el.appendChild(c);}
+  else clearInterval(typeInt);};
+ typeInt=setInterval(step,16);
+ el.onclick=()=>{clearInterval(typeInt);el.textContent=text;};}
+function chapterBanner(chap,done){const parts=chap.split('·');
+ const d=document.createElement('div');d.className='chapbanner';
+ d.innerHTML='<div class="num">'+parts[0].trim()+'</div><div class="name">'+(parts[1]||'').trim()+'</div>';
+ document.body.appendChild(d);
+ setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();done&&done();},450);},1250);}
+function confetti(){const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
+ const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#d9a441','#57c98a','#fff9ec','#7db8e8'];
+ const ps=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:5+Math.random()*7,h:8+Math.random()*9,vy:2+Math.random()*3.4,vx:-1.4+Math.random()*2.8,r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,col:cols[Math.floor(Math.random()*cols.length)]}));
+ let t=0;(function frame(){x.clearRect(0,0,c.width,c.height);t++;
+  ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+  if(t<190)requestAnimationFrame(frame);else c.remove();})();}
+function makeParticles(){const box=$('particles');if(!box)return;
+ for(let i=0;i<26;i++){const d=document.createElement('i');const sz=4+Math.random()*9;
+  d.style.width=sz+'px';d.style.height=sz+'px';d.style.left=(Math.random()*100)+'%';
+  d.style.animationDuration=(6+Math.random()*8)+'s';d.style.animationDelay=(Math.random()*8)+'s';
+  box.appendChild(d);}}
 function show(id){document.querySelectorAll('.screen,.hero').forEach(e=>{e.style.display='none';e.classList.remove('on')});
  const el=$(id); el.style.display='flex'; el.classList.add('on'); window.scrollTo(0,0);
  if(id==='home'&&localStorage.getItem('bfty-save'))$('continueBtn').style.display='block';}
@@ -250,15 +318,15 @@ function meters(){$('mF').style.width=S.f+'%';$('mS').style.width=S.s+'%';$('mV'
  $('prog').style.width=(S.i/SCENES.length*100)+'%';}
 function txt(v){return typeof v==='string'?v:v[S.path]}
 function render(){clearInterval(timerInt); if(S.i>=SCENES.length)return ending();
- const sc=SCENES[S.i]; $('chap').textContent=sc.chap; $('age').textContent=txt(sc.age); meters();
- let h='<p class="scene">'+txt(sc.text)+'</p>';
+ const sc=SCENES[S.i]; if(sc.chap!==lastChap){const first=lastChap==='';lastChap=sc.chap; if(!first){chapterBanner(sc.chap);} else {chapterBanner(sc.chap);}} $('chap').textContent=sc.chap; $('age').textContent=txt(sc.age); meters();
+ let h='<p class="scene" id="sceneText"></p>';
  if(sc.verse)h+='<div class="verse">'+sc.verse+'</div>';
  if(sc.light)h+='<div class="voice light"><b>A voice for you</b>'+sc.light+'</div>';
  if(sc.dark)h+='<div class="voice dark"><b>A voice against you</b>'+sc.dark+'</div>';
  if(sc.type==='timed')h+='<div class="timer"><i id="tbar"></i></div><p class="small">Decide. The moment will not wait.</p>';
- sc.choices.forEach((c,idx)=>{h+='<button class="choice" onclick="choose('+idx+')">'+c.t+'</button>'});
- $('stage').innerHTML=h;
- if(sc.type==='timed'){let left=sc.seconds*10; timerInt=setInterval(()=>{left--; const b=$('tbar'); if(b)b.style.width=(left/(sc.seconds*10)*100)+'%';
+ sc.choices.forEach((c,idx)=>{h+='<button class="choice" style="animation-delay:'+(0.55+idx*0.18)+'s" onclick="choose('+idx+')">'+c.t+'</button>'});
+ $('stage').innerHTML=h; typewrite(txt(sc.text));
+ if(sc.type==='timed'){let left=sc.seconds*10; timerInt=setInterval(()=>{left--; const b=$('tbar'); if(b){b.style.width=(left/(sc.seconds*10)*100)+'%'; if(left<=30)b.parentElement.classList.add('urgent');}
    if(left<=0){clearInterval(timerInt); apply(sc.timeout);}},100);}
 }
 function choose(idx){clearInterval(timerInt); apply(SCENES[S.i].choices[idx]);}
@@ -266,12 +334,12 @@ function apply(c){S.f=clamp(S.f+c.fx.f);S.s=clamp(S.s+c.fx.s);S.v=clamp(S.v+c.fx
  S.blocks.push(c.fx.f>=0?'solid':'cracked'); meters();
  const d=(label,val)=>'<span class="delta '+(val>=0?'up':'down')+'">'+label+' '+(val>=0?'+':'')+val+'</span>';
  $('stage').innerHTML='<p class="result">'+c.out+'</p><p>'+d('Foundation',c.fx.f)+' &nbsp; '+d('Strength',c.fx.s)+' &nbsp; '+d('Vision',c.fx.v)+'</p>'+
- '<div class="foundation">'+S.blocks.map(b=>'<div class="block '+b+'"></div>').join('')+'</div>'+
+ '<div class="foundation">'+S.blocks.map((b,i)=>'<div class="block '+b+'" style="animation-delay:'+(i*0.07)+'s"></div>').join('')+'</div>'+
  '<button class="btn" onclick="next()">Continue</button>';
  save();}
 function next(){S.i++; save(); render();}
 function ending(){localStorage.removeItem('bfty-save'); show('end');
- $('foundation').innerHTML=S.blocks.map(b=>'<div class="block '+b+'"></div>').join('');
+ $('foundation').innerHTML=S.blocks.map((b,i)=>'<div class="block '+b+'" style="animation-delay:'+(i*0.07)+'s"></div>').join('');
  let title,text;
  if(S.f>=75){title="A foundation is rising";text="You heard early, decided early, and refused the small compromises. That is how prime time is won. Chapters 7 to 10 will bring the enemy's targets and the testimonies of those who chose wrongly. Keep your yes permanent.";}
  else if(S.f>=45){title="Cracked, but not finished";text="Some blocks are solid, some are cracked. The book is honest: damage done young can leave scars, but continuing in mistakes is the real problem. You still have years to build the right future. The next chapters show how.";}
@@ -279,13 +347,13 @@ function ending(){localStorage.removeItem('bfty-save'); show('end');
  $('endTitle').textContent=title; $('endText').textContent=text+
  " Foundation "+S.f+"/100 · Strength "+S.s+"/100 · Vision "+S.v+"/100.";
  $('endVerse').textContent="I write unto you, young men, because ye have overcome the wicked one. 1 John 2:13";
- window._share="Battle for the Young game: "+title+". Foundation "+S.f+"/100, Strength "+S.s+"/100, Vision "+S.v+"/100. Youth is prime time, choose well while you are young.";
+ if(S.f>=75)confetti(); window._share="Battle for the Young game: "+title+". Foundation "+S.f+"/100, Strength "+S.s+"/100, Vision "+S.v+"/100. Youth is prime time, choose well while you are young.";
 }
 function shareResult(){const t=window._share||"Battle for the Young game";
  if(navigator.share)navigator.share({title:"Battle for the Young",text:t,url:location.href}).catch(()=>{});
  else{navigator.clipboard&&navigator.clipboard.writeText(t+" "+location.href);alert("Result copied. Paste it on your WhatsApp status.");}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-show('home');
+makeParticles(); show('home');
 </script>
 </body>
 </html>
