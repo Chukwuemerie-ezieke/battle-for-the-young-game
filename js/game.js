@@ -179,7 +179,8 @@ const Game = (() => {
     }
     const fl = $('flash');
     if (l.flash) { if (fl.dataset.k !== l.flash) { fl.innerHTML = Art.bg(l.flash); fl.dataset.k = l.flash; } fl.classList.add('on'); } else fl.classList.remove('on');
-    $('who').innerHTML = l.w ? `${esc(Art.CAST[l.w].name)}` : '';
+    const who = $('who'); who.className = 'who' + (l.tone === 'dark' ? ' dark' : l.label ? ' light' : '');
+    who.innerHTML = l.w ? esc(Art.CAST[l.w].name) : l.label ? esc(l.label) : '';
     typewrite(fill(l.t));
   }
 
@@ -244,7 +245,8 @@ const Game = (() => {
     S.f = clamp(S.f + dF); S.s = clamp(S.s + dS); S.v = clamp(S.v + dV);
     (c.set || []).forEach(f => { S.flags[f] = 1; });
     let mended = 0;
-    if (c.mend) for (let j = 0; j < S.blocks.length && mended < c.mend; j++) if (S.blocks[j] === 'cracked' || S.blocks[j] === 'hair') { S.blocks[j] = 'mended'; mended++; }
+    const cap = c.mend === 'all' ? Infinity : (c.mend || 0);
+    if (cap) for (let j = 0; j < S.blocks.length && mended < cap; j++) if (S.blocks[j] === 'cracked' || S.blocks[j] === 'hair') { S.blocks[j] = 'mended'; mended++; }
     if (!sc.restore) S.blocks.push(c.k === 'g' ? 'solid' : c.k === 'm' ? 'hair' : 'cracked');
     S.log.push([sc.id, timedOut ? 't' : c.k]);
     meters(); save();
@@ -255,7 +257,7 @@ const Game = (() => {
     const pL = $('pL'); if (pL) pL.classList.remove('in');
     const pR = $('pR'); if (pR) { pR.classList.remove('dim'); pR.innerHTML = me(lineState.fit, c.k === 'g' ? 'smile' : c.k === 'm' ? 'flat' : 'sad'); }
     $('flash').classList.remove('on');
-    $('who').innerHTML = timedOut ? 'Time ran out' : ''; $('dlg').classList.add('out');
+    $('who').className = 'who'; $('who').innerHTML = timedOut ? 'Time ran out' : ''; $('dlg').classList.add('out');
     lineState = { done: true, finish: null };
     const outText = (timedOut ? fill(c.t) + ' ' : '') + fill(c.out);
     typewrite(outText);
@@ -264,10 +266,14 @@ const Game = (() => {
     let h = `<div class="deltas">${d('Foundation', dF)}${d('Strength', dS)}${d('Vision', dV)}</div>${blocksHTML()}`;
     if (c.input) h += `<div class="card"><b class="t">Your vision</b><label for="visionIn" class="small">One line: my life at 40, if I obey God now. Saved on this phone only.</label><textarea id="visionIn" maxlength="140" placeholder="At 40, I am…"></textarea></div>`;
     if (sc.verse && !S.verses[sc.verse.ref]) h += `<button class="btn ghost" id="verseBtn">Hide this verse in your heart · Strength +5</button>`;
+    if (c.pray) h += `<div class="card pray"><b class="t">${c.pray === 'new' ? 'A prayer you can pray now' : 'Make it permanent'}</b><p class="prayer">${esc(PRAYERS[c.pray])}</p>
+      <button class="btn ghost slim" id="prayedBtn">I prayed this</button>
+      <p class="small">What next: tell a youth leader, pastor or Christian friend today, so you do not walk alone. Read the whole book free from Peace House at <a href="https://www.livingseed.org" target="_blank" rel="noopener">livingseed.org</a>. Nothing you choose here is sent anywhere.</p></div>`;
     if (S.group) { const q = DISCUSS[sc.chap], n = SCENES.slice(0, S.i).filter(x => x.chap === sc.chap).length; h += `<div class="card"><b class="t">Talk about it</b>${esc(q[n % q.length])}</div>`; }
     h += `<button class="btn" id="nextBtn">Continue</button>`;
     $('after').innerHTML = h;
     const vb = $('verseBtn'); if (vb) vb.onclick = () => verseGame(sc.verse, vb);
+    const pb = $('prayedBtn'); if (pb) pb.onclick = () => { S.flags.prayed = 1; save(); pb.textContent = 'Amen ✓'; pb.disabled = true; Sound.play('win'); };
     $('nextBtn').onclick = () => {
       const vi = $('visionIn'); if (vi) S.vision = vi.value.replace(/[<>]/g, '').trim().slice(0, 140);
       Sound.play('tap'); S.i++; save(); render();
@@ -305,7 +311,7 @@ const Game = (() => {
   /* ---------- ending ---------- */
   function ending() {
     stopClocks(); store.del(SAVE); go('end'); Sound.mood(S.f >= 42 ? 'holy' : 'calm');
-    const e = ENDINGS.find(x => S.f >= x.min);
+    const e = ENDINGS.find(x => x.when(S));
     const count = k => S.blocks.filter(b => b === k).length;
     $('endTitle').textContent = e.title;
     $('endPic').innerHTML = Art.house(S.f) + `<div class="pl right">${me('native', S.f >= 72 ? 'smile' : S.f >= 42 ? 'flat' : 'sad')}</div>`;
@@ -315,8 +321,12 @@ const Game = (() => {
     const F = S.flags, notes = [];
     if (F.accountable) notes.push("Dara still checks on you. You let one person know, and it kept paying back.");
     if (F.fraudRefused) notes.push("You said no to Jide's money, and your name is still clean.");
-    if (F.leftJide || F.ownedUp || F.restored || F.confessed) notes.push("You brought something into the light. The seam shows, and it holds.");
-    if (count('cracked') + count('hair') > 0 && !(F.restored)) notes.push("Some cracks are still unmended. They can be. Tell someone you trust.");
+    if (F.leftJide || F.ownedUp || F.confessed) notes.push("You brought something into the light. The seam shows, and it holds.");
+    if (F.refusedCup || F.decidedNo) notes.push("You settled your no before the party. The cup that opened the author's friend's door never reached your hand.");
+    if (F.prayed) notes.push("You prayed. Tell someone today: a youth leader, a pastor, or a Christian friend. Then read the whole book.");
+    else if (F.opened || F.kept) notes.push("You chose to open the door. If you have not prayed yet, the prayer is still there for you.");
+    if (F.notToday) notes.push("You said not today. He will not force the door. He is still knocking.");
+    if (count('cracked') + count('hair') > 0) notes.push("Some cracks are still unmended. They can be. Bring them to God, and tell someone you trust.");
     let x = notes.length ? `<div class="card"><b class="t">What your choices left behind</b>${notes.map(esc).join('<br><br>')}</div>` : '';
     if (S.vision) x += `<div class="card"><b class="t">Your vision, in your own words</b>${esc(S.vision)}</div>`;
     $('endExtra').innerHTML = x;
