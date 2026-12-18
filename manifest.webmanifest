@@ -1,0 +1,16 @@
+{
+  "name": "Battle for the Young: The Choice Is Yours",
+  "short_name": "Battle for the Young",
+  "description": "A story game from Gbile Akanni's Battle for the Young. Live one young life and see what foundation you build.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06231c",
+  "theme_color": "#06231c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
