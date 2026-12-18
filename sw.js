@@ -1,5 +1,5 @@
 /* Offline cache. Bump C whenever any file below changes. */
-const C = 'bfty-v3';
+const C = 'bfty-v4';
 const A = ['./', './index.html', './manifest.webmanifest', './css/style.css',
   './js/art.js', './js/story.js', './js/audio.js', './js/game.js',
   './assets/hero.jpg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
